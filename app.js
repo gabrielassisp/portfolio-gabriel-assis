@@ -93,9 +93,9 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
 
 // Tema claro/escuro
 document.querySelector('#tema')?.addEventListener('click', () => {
- const escuro = document.documentElement.dataset.tema !== 'escuro';
- if (escuro) document.documentElement.dataset.tema = 'escuro'; else delete document.documentElement.dataset.tema;
- try { localStorage.setItem('tema', escuro ? 'escuro' : 'claro'); } catch {}
+ const claro = document.documentElement.dataset.tema !== 'claro';
+ if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
+ try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch {}
 });
 
 // Abas de ferramentas
