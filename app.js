@@ -91,24 +91,21 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
   catch { status.textContent = 'Use o link de e-mail acima para abrir seu aplicativo de mensagens.'; }
 });
 
-const form = document.querySelector('#contact-form');
-function contactMessage() {
- const values = new FormData(form);
- return {subject: String(values.get('subject')).trim(), body: 'Nome: '+values.get('name')+'\nE-mail: '+values.get('email')+'\n\n'+values.get('message')};
+// Tema claro/escuro
+document.querySelector('#tema')?.addEventListener('click', () => {
+ const escuro = document.documentElement.dataset.tema !== 'escuro';
+ if (escuro) document.documentElement.dataset.tema = 'escuro'; else delete document.documentElement.dataset.tema;
+ try { localStorage.setItem('tema', escuro ? 'escuro' : 'claro'); } catch {}
+});
+
+// Abas de ferramentas
+const abas = [...document.querySelectorAll('.abas [data-filtro]')];
+function filtrar(cat) {
+ abas.forEach(a => a.setAttribute('aria-selected', String(a.dataset.filtro === cat)));
+ document.querySelectorAll('.ferramentas li').forEach(li => { li.hidden = cat !== 'todas' && li.dataset.cat !== cat; });
 }
-form.addEventListener('submit', event => {
- event.preventDefault();
- if (!form.reportValidity()) return;
- const message = contactMessage();
- window.location.href = 'mailto:gabriel.pereiramoc1@gmail.com?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
- document.querySelector('#form-status').textContent = 'Continue no seu aplicativo de e-mail para concluir o envio. Se ele não abrir, copie a mensagem e envie para o endereço ao lado.';
-});
-document.querySelector('#copy-message').addEventListener('click', async () => {
- if (!form.reportValidity()) return;
- const message = contactMessage();
- try { await navigator.clipboard.writeText('Assunto: '+message.subject+'\n\n'+message.body); document.querySelector('#form-status').textContent = 'Mensagem copiada. Cole no seu e-mail para enviar.'; }
- catch { document.querySelector('#form-status').textContent = 'Não foi possível copiar automaticamente. Selecione o texto e envie pelo e-mail ao lado.'; }
-});
+abas.forEach(a => a.addEventListener('click', () => filtrar(a.dataset.filtro)));
+if (abas.length) filtrar('eng');
 
 const sectionLinks = [...document.querySelectorAll('.nav-links a')];
 const sectionObserver = new IntersectionObserver(entries => {
@@ -119,5 +116,5 @@ const sectionObserver = new IntersectionObserver(entries => {
    else link.removeAttribute('aria-current');
   }
  }
-}, {rootMargin:'-18% 0px -55% 0px',threshold:0});
+}, {rootMargin:'-20% 0px -60% 0px',threshold:0});
 document.querySelectorAll('main > section[id]').forEach(section=>sectionObserver.observe(section));
