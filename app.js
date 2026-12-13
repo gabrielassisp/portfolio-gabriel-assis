@@ -27,7 +27,7 @@ const cases = {
     ],
     path: 'API / arquivos mensais → Python → GCS (bronze) → BigQuery + dbt (silver, gold) → dashboard',
     note: 'Dados públicos da CGU, acessados com chave gratuita. O código está aberto no GitHub.',
-    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/portfolio-gabriel-assis/tree/main/projetos/transparencia-data-pipeline' }]
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/transparencia-data-pipeline' }]
   },
   lakehouse: {
     kicker: 'LABORATÓRIO CLOUD · VALIDADO EM NOVEMBRO DE 2026',
@@ -43,8 +43,8 @@ const cases = {
       ['Limitações', 'A cópia do GCP para o Databricks é manual, e a bronze é relida inteira a cada execução, sem checkpoint incremental. Os dados são sintéticos e não há teste de escala. Os próximos passos são automatizar a transferência e guardar métricas de execução.']
     ],
     path: 'BigQuery Sandbox → exportação JSON → Volume → Bronze → Silver → Gold',
-    note: 'O GCP rodou sem faturamento ativo. O repositório ainda é privado; a cópia revisada para download tem o mesmo código.',
-    links: [{ label: 'Baixar cópia revisada do lakehouse', url: 'downloads/lakehouse-revisado.zip' }, { label: 'Repositório no GitHub (privado)', url: 'https://github.com/gabrielassisp/lakehouse-vendas-gcp-databricks' }]
+    note: 'O GCP rodou sem faturamento ativo. O código está aberto no GitHub.',
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/lakehouse-vendas' }]
   },
   sql: {
     kicker: 'EXPERIÊNCIA PROFISSIONAL · SQL E REGRAS DE NEGÓCIO',
