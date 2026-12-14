@@ -18,12 +18,12 @@ const cases = {
     kicker: 'PROJETO PÚBLICO · EM CONSTRUÇÃO',
     title: 'Pipeline de dados do Portal da Transparência',
     intro: 'Pipeline com dados públicos do governo federal. A arquitetura segue a plataforma de dados que construí no trabalho com Airflow, dbt e PostgreSQL, reescrita do zero com uma API pública e levada para o GCP.',
-    metrics: [['12', 'testes automatizados'], ['3 camadas', 'bronze, silver e gold'], ['700 req/min', 'limite respeitado pela ingestão']],
+    metrics: [['853', 'municípios de MG na primeira carga real'], ['0 falhas', 'em 853 requisições à API'], ['~14 min', 'respeitando 180 req/min do endpoint']],
     sections: [
       ['O problema', 'A API do Portal da Transparência pagina os resultados e limita as requisições: 700 por minuto entre 00h e 06h, 400 no resto do dia e 180 nos endpoints restritos. Uma ingestão ingênua estoura o limite, perde páginas ou duplica dados quando é reprocessada.'],
       ['Como funciona', 'Um cliente em Python percorre as páginas, espaça as chamadas e repete as que falham por 429 ou 5xx. Cada execução grava o JSON bruto em Parquet numa partição ano/mês no GCS. No BigQuery, o dbt tipa os dados (silver) e monta o modelo estrela (gold). O Airflow orquestra tudo e o Terraform cria a infraestrutura.'],
       ['Decisões de engenharia', ['Ingestão idempotente: reprocessar um mês sobrescreve só aquela partição.', 'A mesma DAG faz a carga mensal e o histórico (catchup).', 'A bronze guarda o JSON bruto, então mudanças na API não quebram a ingestão.', 'Modelos incrementais com merge, particionados por mês e clusterizados por município.', 'Trava de custo de 5 GB por consulta no perfil do dbt.']],
-      ['Status', 'Prontos: cliente da API, ingestão, testes, DAG, Terraform e os primeiros modelos dbt (Bolsa Família por município). Próximas etapas: carga histórica de 2 a 3 anos, despesas com SCD tipo 2, comparação de custo com e sem particionamento e o dashboard final.']
+      ['Status', 'A primeira carga real rodou em dezembro de 2026: Novo Bolsa Família de outubro de 2025 para os 853 municípios de Minas Gerais, sem falhas, pelo GitHub Actions com a chave guardada como segredo. O modelo dbt foi ajustado ao formato real dos dados. Próximas etapas: carga histórica, despesas com SCD tipo 2, comparação de custo com e sem particionamento e o dashboard final.']
     ],
     path: 'API / arquivos mensais → Python → GCS (bronze) → BigQuery + dbt (silver, gold) → dashboard',
     note: 'Dados públicos da CGU, acessados com chave gratuita. O código está aberto no GitHub.',
