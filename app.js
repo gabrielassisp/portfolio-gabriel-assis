@@ -15,7 +15,7 @@ const cases = {
     links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/Brazil-Pipeline-Project' }]
   },
   transparencia: {
-    kicker: 'PROJETO PÚBLICO · EM CONSTRUÇÃO',
+    kicker: 'PROJETO PÚBLICO · EXECUTADO NO GCP',
     title: 'Pipeline de dados do Portal da Transparência',
     intro: 'Pipeline com dados públicos do governo federal. A arquitetura segue a plataforma de dados que construí no trabalho com Airflow, dbt e PostgreSQL, reescrita do zero com uma API pública e levada para o GCP.',
     metrics: [['29,9 mil', 'linhas na fato mensal do Bolsa Família (MG)'], ['12 de 12', 'modelos e testes dbt aprovados no BigQuery'], ['836 s → 321 s', 'na carga, cortando páginas desnecessárias']],
@@ -23,9 +23,11 @@ const cases = {
       ['O problema', 'A API do Portal da Transparência pagina os resultados e limita as requisições: 700 por minuto entre 00h e 06h, 400 no resto do dia e 180 nos endpoints restritos. Uma ingestão ingênua estoura o limite, perde páginas ou duplica dados quando é reprocessada.'],
       ['Como funciona', 'Um cliente em Python percorre as páginas, espaça as chamadas e repete as que falham por 429 ou 5xx. Cada execução grava o JSON bruto em Parquet numa partição ano/mês no GCS. No BigQuery, o dbt tipa os dados (silver) e monta o modelo estrela (gold). O Airflow orquestra tudo e o Terraform cria a infraestrutura.'],
       ['Decisões de engenharia', ['Ingestão idempotente: reprocessar um mês sobrescreve só aquela partição.', 'A mesma DAG faz a carga mensal e o histórico (catchup).', 'A bronze guarda o JSON bruto, então mudanças na API não quebram a ingestão.', 'Modelos incrementais com merge, particionados por mês e clusterizados por município.', 'Trava de custo de 5 GB por consulta no perfil do dbt.']],
-      ['Status', 'O pipeline roda de ponta a ponta no GCP pelo GitHub Actions: o Terraform gerencia bucket, datasets e tabelas externas; a carga grava o Parquet no Cloud Storage; e o dbt build roda sozinho ao fim de cada carga, com merge incremental e testes. Próximas etapas: despesas com SCD tipo 2, comparação de custo com e sem particionamento e o dashboard final.']
+      ['Status', 'O pipeline roda de ponta a ponta no GCP pelo GitHub Actions: o Terraform gerencia bucket, datasets e tabelas externas, a carga grava o Parquet no Cloud Storage e o dbt build roda sozinho ao fim de cada carga, com merge incremental e testes. As despesas por órgão guardam o histórico de mudanças com SCD tipo 2.'],
+      ['Dashboard', 'O Power BI lê direto as tabelas gold do BigQuery, com conta de serviço só de leitura. São três páginas: um resumo das duas fontes, o Bolsa Família em MG (valor e beneficiados do último mês, variação mensal, ranking de municípios) e as despesas federais (empenhado, pago, a pagar, taxa de execução e variação anual por órgão superior). As medidas ficam numa tabela própria em DAX.']
     ],
-    path: 'API / arquivos mensais → Python → GCS (bronze) → BigQuery + dbt (silver, gold) → dashboard',
+    path: 'API / arquivos mensais → Python → GCS (bronze) → BigQuery + dbt (silver, gold) → Power BI',
+    images: [['assets/dashboard/resumo.webp', 'Resumo'], ['assets/dashboard/bolsa-familia.webp', 'Bolsa Família em MG'], ['assets/dashboard/despesas.webp', 'Despesas federais']],
     note: 'Dados públicos da CGU, acessados com chave gratuita. O código está aberto no GitHub.',
     links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/transparencia-data-pipeline' }]
   },
@@ -77,6 +79,7 @@ function openCase(key) {
     evidence.href = 'evidencias/index.html#lakehouse'; content.append(evidence);
   }
   data.sections.forEach(([heading, text]) => { const section = element('section', '', 'case-section'); section.append(element('h3', heading)); if (Array.isArray(text)) { const list = element('ul'); text.forEach(line => list.append(element('li', line))); section.append(list); } else section.append(element('p', text)); content.append(section); });
+  if (data.images) data.images.forEach(([src, caption]) => { const fig = element('figure', '', 'case-print'); const img = element('img'); img.src = src; img.alt = 'Dashboard Power BI: ' + caption; img.loading = 'lazy'; fig.append(img, element('figcaption', caption)); content.append(fig); });
   content.append(element('p', data.note, 'case-note'));
   if (data.links) { const links = element('div', '', 'case-links'); data.links.forEach(item => { const link = element('a', item.label, 'button outline'); link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; links.append(link); }); content.append(links); }
   dialog.showModal(); document.body.classList.add('modal-open'); dialog.scrollTop = 0;

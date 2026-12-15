@@ -1,11 +1,12 @@
 # Gabriel Assis — Portfólio de Dados
 
-Portfólio profissional com estudos de caso de engenharia de dados, automação, SQL e Power BI.
+Portfólio profissional com estudos de caso de engenharia de dados, SQL e Power BI.
 
 ## Conteúdo
 
-- Pipeline de dados do Portal da Transparência ([repositório](https://github.com/gabrielassisp/transparencia-data-pipeline)): Airflow, dbt, BigQuery e Terraform, com código aberto.
-- Lakehouse com GCP e Databricks: cópia revisada para demonstração.
+- Pipeline de indicadores econômicos do Brasil ([repositório](https://github.com/gabrielassisp/Brazil-Pipeline-Project)): IBGE, Banco Central e World Bank no BigQuery com dbt e GitHub Actions.
+- Pipeline de dados do Portal da Transparência ([repositório](https://github.com/gabrielassisp/transparencia-data-pipeline)): Airflow, dbt, BigQuery e Terraform, com dashboard Power BI na ponta.
+- Lakehouse de vendas com GCP e Databricks ([repositório](https://github.com/gabrielassisp/lakehouse-vendas)): dados fictícios.
 - SQL aplicado a vendas e reconexões: contexto e regras de negócio.
 
 ## Executar localmente
