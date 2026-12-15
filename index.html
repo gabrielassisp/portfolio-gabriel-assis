@@ -13,6 +13,14 @@
       name="description"
       content="Gabriel Assis: engenharia de dados, analytics e IA aplicada. Airflow, dbt, Python, SQL, GCP e Power BI."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gabriel Assis | Engenharia de Dados" />
+    <meta property="og:description" content="Pipelines com Airflow, dbt e BigQuery, do dado bruto ao dashboard Power BI." />
+    <meta property="og:url" content="https://gabrielassisp.github.io/portfolio-gabriel-assis/" />
+    <meta property="og:image" content="https://gabrielassisp.github.io/portfolio-gabriel-assis/assets/dashboard/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon.svg" />
     <script>
       try {
@@ -211,26 +219,29 @@
               </article>
               <article class="project">
                 <img
-                  src="assets/platform.svg"
+                  class="print"
+                  src="assets/dashboard/resumo.webp"
                   loading="lazy"
                   decoding="async"
-                  alt="Ilustração de uma API conectada a um data lake e a gráficos"
-                  width="640"
-                  height="340"
+                  alt="Página de resumo do dashboard Power BI com indicadores do Bolsa Família e das despesas federais"
+                  width="1283"
+                  height="798"
                 />
                 <div class="project-copy">
-                  <span class="badge">PROJETO PÚBLICO · EM CONSTRUÇÃO</span>
+                  <span class="badge">PROJETO PÚBLICO · EXECUTADO NO GCP</span>
                   <h3>Pipeline de dados do Portal da Transparência</h3>
                   <p>
                     Ingestão da API do governo federal com paginação, rate limit
                     e retry, data lake em camadas no GCP e modelagem dimensional
-                    com dbt, orquestrada pelo Airflow.
+                    com dbt, orquestrada pelo Airflow. Termina num dashboard
+                    Power BI ligado direto à camada gold.
                   </p>
                   <ul class="tags">
                     <li>Airflow</li>
                     <li>dbt</li>
                     <li>BigQuery</li>
                     <li>Terraform</li>
+                    <li>Power BI</li>
                   </ul>
                   <div class="project-actions">
                     <button
