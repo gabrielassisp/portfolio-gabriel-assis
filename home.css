@@ -157,3 +157,17 @@ main{max-width:1120px}
 @media (max-width:900px){.fluxo{order:0}}
 .project img.print{object-fit:cover;object-position:top left}
 .case-print{margin:16px 0 0}.case-print img{width:100%;border-radius:8px;border:1px solid var(--linha)}.case-print figcaption{font-size:12px;color:var(--txt3);margin-top:4px}
+/* layout tradicional: sem barra lateral */
+.layout{display:block}
+.conteudo-col{max-width:1100px;margin:0 auto}
+.topo{justify-content:space-between;gap:16px}
+.marca-topo{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--txt);white-space:nowrap}
+.marca-topo .monograma{width:32px;height:32px;font-size:13px;margin:0;border-radius:8px}
+.hero2{grid-template-columns:1fr}
+.hero2-contatos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0}
+.hero2-contatos a{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--txt2)}
+.hero2-contatos a:hover{color:var(--acento)}
+.hero2-contatos svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero2-local{font-size:13px;color:var(--txt3);margin-top:10px}
+@media (max-width:640px){.marca-topo{display:none}}
+.topo-acoes{position:static;display:flex;align-items:center;gap:8px}
