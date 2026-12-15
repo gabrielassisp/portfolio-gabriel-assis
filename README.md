@@ -4,7 +4,7 @@ Portfólio profissional com estudos de caso de engenharia de dados, automação,
 
 ## Conteúdo
 
-- Pipeline de dados do Portal da Transparência (pasta `projetos/transparencia-data-pipeline`): Airflow, dbt, BigQuery e Terraform, com código aberto.
+- Pipeline de dados do Portal da Transparência ([repositório](https://github.com/gabrielassisp/transparencia-data-pipeline)): Airflow, dbt, BigQuery e Terraform, com código aberto.
 - Lakehouse com GCP e Databricks: cópia revisada para demonstração.
 - SQL aplicado a vendas e reconexões: contexto e regras de negócio.
 - Três dashboards Power BI com dados fictícios e projetos para download.

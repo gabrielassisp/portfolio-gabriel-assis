@@ -18,16 +18,16 @@ const cases = {
     kicker: 'PROJETO PÚBLICO · EM CONSTRUÇÃO',
     title: 'Pipeline de dados do Portal da Transparência',
     intro: 'Pipeline com dados públicos do governo federal. A arquitetura segue a plataforma de dados que construí no trabalho com Airflow, dbt e PostgreSQL, reescrita do zero com uma API pública e levada para o GCP.',
-    metrics: [['12', 'testes automatizados'], ['3 camadas', 'bronze, silver e gold'], ['700 req/min', 'limite respeitado pela ingestão']],
+    metrics: [['29,9 mil', 'linhas na fato mensal do Bolsa Família (MG)'], ['12 de 12', 'modelos e testes dbt aprovados no BigQuery'], ['836 s → 321 s', 'na carga, cortando páginas desnecessárias']],
     sections: [
       ['O problema', 'A API do Portal da Transparência pagina os resultados e limita as requisições: 700 por minuto entre 00h e 06h, 400 no resto do dia e 180 nos endpoints restritos. Uma ingestão ingênua estoura o limite, perde páginas ou duplica dados quando é reprocessada.'],
       ['Como funciona', 'Um cliente em Python percorre as páginas, espaça as chamadas e repete as que falham por 429 ou 5xx. Cada execução grava o JSON bruto em Parquet numa partição ano/mês no GCS. No BigQuery, o dbt tipa os dados (silver) e monta o modelo estrela (gold). O Airflow orquestra tudo e o Terraform cria a infraestrutura.'],
       ['Decisões de engenharia', ['Ingestão idempotente: reprocessar um mês sobrescreve só aquela partição.', 'A mesma DAG faz a carga mensal e o histórico (catchup).', 'A bronze guarda o JSON bruto, então mudanças na API não quebram a ingestão.', 'Modelos incrementais com merge, particionados por mês e clusterizados por município.', 'Trava de custo de 5 GB por consulta no perfil do dbt.']],
-      ['Status', 'Prontos: cliente da API, ingestão, testes, DAG, Terraform e os primeiros modelos dbt (Bolsa Família por município). Próximas etapas: carga histórica de 2 a 3 anos, despesas com SCD tipo 2, comparação de custo com e sem particionamento e o dashboard final.']
+      ['Status', 'O pipeline roda de ponta a ponta no GCP pelo GitHub Actions: o Terraform gerencia bucket, datasets e tabelas externas; a carga grava o Parquet no Cloud Storage; e o dbt build roda sozinho ao fim de cada carga, com merge incremental e testes. Próximas etapas: despesas com SCD tipo 2, comparação de custo com e sem particionamento e o dashboard final.']
     ],
     path: 'API / arquivos mensais → Python → GCS (bronze) → BigQuery + dbt (silver, gold) → dashboard',
     note: 'Dados públicos da CGU, acessados com chave gratuita. O código está aberto no GitHub.',
-    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/portfolio-gabriel-assis/tree/main/projetos/transparencia-data-pipeline' }]
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/transparencia-data-pipeline' }]
   },
   lakehouse: {
     kicker: 'LABORATÓRIO CLOUD · VALIDADO EM NOVEMBRO DE 2026',
@@ -43,8 +43,8 @@ const cases = {
       ['Limitações', 'A cópia do GCP para o Databricks é manual, e a bronze é relida inteira a cada execução, sem checkpoint incremental. Os dados são sintéticos e não há teste de escala. Os próximos passos são automatizar a transferência e guardar métricas de execução.']
     ],
     path: 'BigQuery Sandbox → exportação JSON → Volume → Bronze → Silver → Gold',
-    note: 'O GCP rodou sem faturamento ativo. O repositório ainda é privado; a cópia revisada para download tem o mesmo código.',
-    links: [{ label: 'Baixar cópia revisada do lakehouse', url: 'downloads/lakehouse-revisado.zip' }, { label: 'Repositório no GitHub (privado)', url: 'https://github.com/gabrielassisp/lakehouse-vendas-gcp-databricks' }]
+    note: 'O GCP rodou sem faturamento ativo. O código está aberto no GitHub.',
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/lakehouse-vendas' }]
   },
   sql: {
     kicker: 'EXPERIÊNCIA PROFISSIONAL · SQL E REGRAS DE NEGÓCIO',
@@ -91,24 +91,21 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
   catch { status.textContent = 'Use o link de e-mail acima para abrir seu aplicativo de mensagens.'; }
 });
 
-const form = document.querySelector('#contact-form');
-function contactMessage() {
- const values = new FormData(form);
- return {subject: String(values.get('subject')).trim(), body: 'Nome: '+values.get('name')+'\nE-mail: '+values.get('email')+'\n\n'+values.get('message')};
+// Tema claro/escuro
+document.querySelector('#tema')?.addEventListener('click', () => {
+ const claro = document.documentElement.dataset.tema !== 'claro';
+ if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
+ try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch {}
+});
+
+// Abas de ferramentas
+const abas = [...document.querySelectorAll('.abas [data-filtro]')];
+function filtrar(cat) {
+ abas.forEach(a => a.setAttribute('aria-selected', String(a.dataset.filtro === cat)));
+ document.querySelectorAll('.ferramentas li').forEach(li => { li.hidden = cat !== 'todas' && li.dataset.cat !== cat; });
 }
-form.addEventListener('submit', event => {
- event.preventDefault();
- if (!form.reportValidity()) return;
- const message = contactMessage();
- window.location.href = 'mailto:gabriel.pereiramoc1@gmail.com?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
- document.querySelector('#form-status').textContent = 'Continue no seu aplicativo de e-mail para concluir o envio. Se ele não abrir, copie a mensagem e envie para o endereço ao lado.';
-});
-document.querySelector('#copy-message').addEventListener('click', async () => {
- if (!form.reportValidity()) return;
- const message = contactMessage();
- try { await navigator.clipboard.writeText('Assunto: '+message.subject+'\n\n'+message.body); document.querySelector('#form-status').textContent = 'Mensagem copiada. Cole no seu e-mail para enviar.'; }
- catch { document.querySelector('#form-status').textContent = 'Não foi possível copiar automaticamente. Selecione o texto e envie pelo e-mail ao lado.'; }
-});
+abas.forEach(a => a.addEventListener('click', () => filtrar(a.dataset.filtro)));
+if (abas.length) filtrar('eng');
 
 const sectionLinks = [...document.querySelectorAll('.nav-links a')];
 const sectionObserver = new IntersectionObserver(entries => {
@@ -119,5 +116,5 @@ const sectionObserver = new IntersectionObserver(entries => {
    else link.removeAttribute('aria-current');
   }
  }
-}, {rootMargin:'-18% 0px -55% 0px',threshold:0});
+}, {rootMargin:'-20% 0px -60% 0px',threshold:0});
 document.querySelectorAll('main > section[id]').forEach(section=>sectionObserver.observe(section));
