@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-family="Inter,system-ui,sans-serif">
+<rect width="640" height="290" fill="#111112"/>
+<text x="24" y="32.0" fill="#f5f5f7" font-size="15" font-weight="600">IPCA mensal (%)</text>
+<text x="24" y="50.0" fill="#9898a3" font-size="11">IBGE, jan/2022 a dez/2024 · carregado no BigQuery pelo pipeline</text>
+<line x1="48" x2="620" y1="225.0" y2="225.0" stroke="#222226" stroke-width="1"/>
+<text x="40" y="228.2" fill="#9898a3" font-size="10" text-anchor="end">-0.5</text>
+<line x1="48" x2="620" y1="188.7" y2="188.7" stroke="#3a3a40" stroke-width="1"/>
+<text x="40" y="191.9" fill="#9898a3" font-size="10" text-anchor="end">0</text>
+<line x1="48" x2="620" y1="152.4" y2="152.4" stroke="#222226" stroke-width="1"/>
+<text x="40" y="155.6" fill="#9898a3" font-size="10" text-anchor="end">0.5</text>
+<line x1="48" x2="620" y1="116.1" y2="116.1" stroke="#222226" stroke-width="1"/>
+<text x="40" y="119.3" fill="#9898a3" font-size="10" text-anchor="end">1</text>
+<line x1="48" x2="620" y1="79.8" y2="79.8" stroke="#222226" stroke-width="1"/>
+<text x="40" y="83.0" fill="#9898a3" font-size="10" text-anchor="end">1.5</text>
+<rect x="50.0" y="149.5" width="11.9" height="39.2" rx="2" fill="#b5a1ff"/>
+<rect x="65.9" y="115.4" width="11.9" height="73.4" rx="2" fill="#b5a1ff"/>
+<rect x="81.8" y="71.0" width="11.9" height="117.6" rx="2" fill="#b5a1ff"/>
+<rect x="97.7" y="111.8" width="11.9" height="77.0" rx="2" fill="#b5a1ff"/>
+<rect x="113.6" y="154.6" width="11.9" height="34.2" rx="2" fill="#b5a1ff"/>
+<rect x="129.4" y="140.1" width="11.9" height="48.6" rx="2" fill="#b5a1ff"/>
+<rect x="145.3" y="188.7" width="11.9" height="49.4" rx="2" fill="#6b6478"/>
+<rect x="161.2" y="188.7" width="11.9" height="26.2" rx="2" fill="#6b6478"/>
+<rect x="177.1" y="188.7" width="11.9" height="21.0" rx="2" fill="#6b6478"/>
+<rect x="193.0" y="145.8" width="11.9" height="42.9" rx="2" fill="#b5a1ff"/>
+<rect x="208.9" y="159.0" width="11.9" height="29.8" rx="2" fill="#b5a1ff"/>
+<rect x="224.8" y="143.7" width="11.9" height="45.0" rx="2" fill="#b5a1ff"/>
+<rect x="240.7" y="150.2" width="11.9" height="38.5" rx="2" fill="#b5a1ff"/>
+<rect x="256.6" y="127.7" width="11.9" height="61.0" rx="2" fill="#b5a1ff"/>
+<rect x="272.4" y="137.1" width="11.9" height="51.5" rx="2" fill="#b5a1ff"/>
+<rect x="288.3" y="144.4" width="11.9" height="44.3" rx="2" fill="#b5a1ff"/>
+<rect x="304.2" y="172.0" width="11.9" height="16.7" rx="2" fill="#b5a1ff"/>
+<rect x="320.1" y="188.7" width="11.9" height="5.8" rx="2" fill="#6b6478"/>
+<rect x="336.0" y="180.0" width="11.9" height="8.7" rx="2" fill="#b5a1ff"/>
+<rect x="351.9" y="172.0" width="11.9" height="16.7" rx="2" fill="#b5a1ff"/>
+<rect x="367.8" y="169.8" width="11.9" height="18.9" rx="2" fill="#b5a1ff"/>
+<rect x="383.7" y="171.3" width="11.9" height="17.4" rx="2" fill="#b5a1ff"/>
+<rect x="399.6" y="168.4" width="11.9" height="20.3" rx="2" fill="#b5a1ff"/>
+<rect x="415.4" y="148.1" width="11.9" height="40.6" rx="2" fill="#b5a1ff"/>
+<rect x="431.3" y="158.2" width="11.9" height="30.5" rx="2" fill="#b5a1ff"/>
+<rect x="447.2" y="128.4" width="11.9" height="60.2" rx="2" fill="#b5a1ff"/>
+<rect x="463.1" y="177.1" width="11.9" height="11.6" rx="2" fill="#b5a1ff"/>
+<rect x="479.0" y="161.1" width="11.9" height="27.6" rx="2" fill="#b5a1ff"/>
+<rect x="494.9" y="155.3" width="11.9" height="33.4" rx="2" fill="#b5a1ff"/>
+<rect x="510.8" y="173.4" width="11.9" height="15.3" rx="2" fill="#b5a1ff"/>
+<rect x="526.7" y="161.1" width="11.9" height="27.6" rx="2" fill="#b5a1ff"/>
+<rect x="542.6" y="188.7" width="11.9" height="1.4" rx="2" fill="#6b6478"/>
+<rect x="558.4" y="156.7" width="11.9" height="31.9" rx="2" fill="#b5a1ff"/>
+<rect x="574.3" y="148.1" width="11.9" height="40.6" rx="2" fill="#b5a1ff"/>
+<rect x="590.2" y="160.4" width="11.9" height="28.3" rx="2" fill="#b5a1ff"/>
+<rect x="606.1" y="151.0" width="11.9" height="37.8" rx="2" fill="#b5a1ff"/>
+<text x="143.3" y="264.4" fill="#9898a3" font-size="11" text-anchor="middle">2022</text>
+<text x="334.0" y="264.4" fill="#9898a3" font-size="11" text-anchor="middle">2023</text>
+<text x="524.7" y="264.4" fill="#9898a3" font-size="11" text-anchor="middle">2024</text>
+</svg>
