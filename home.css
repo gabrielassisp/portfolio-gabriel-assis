@@ -180,3 +180,58 @@ body{font-feature-settings:"cv11","ss01";letter-spacing:-.005em}
 main h2{font-weight:600;letter-spacing:-.025em}
 .project h3,.case-section h3,.entry h3,#case-title{font-weight:600;letter-spacing:-.015em}
 .monograma{font-weight:600}
+/* ===== referência visual: samuelkraft.com ===== */
+:root{--bg:#161615;--bg2:#1f1f1e;--card:#1b1b1a;--txt:#ededec;--txt2:#a1a09a;--txt3:#7c7b76;--linha:#2a2a28;--acento:#ededec;--acento-txt:#161615;--escuro:#ededec}
+[data-tema=claro]{--bg:#fdfdfc;--bg2:#f1f0ef;--card:#ffffff;--txt:#21201c;--txt2:#63635e;--txt3:#8d8d86;--linha:#e9e8e6;--acento:#21201c;--acento-txt:#fdfdfc;--escuro:#21201c}
+body{font-size:14px;line-height:1.6;font-weight:500;color:var(--txt2)}
+.conteudo-col{max-width:720px;padding:0 24px}
+.topo{border-bottom:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.nav-links a{font-size:13px;color:var(--txt2);font-weight:500}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--txt);background:none}
+.marca-topo{font-size:14px;font-weight:500}
+.marca-topo .monograma,.monograma{background:var(--bg2);border-color:var(--linha);color:var(--txt);font-weight:500}
+main>section{padding:56px 0;border-top:0}
+main h2{font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt2);margin-bottom:20px}
+main p{color:var(--txt2)}
+a.link,.hero2-lead a,main p a{color:var(--txt2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linha)}
+a.link:hover,main p a:hover{color:var(--txt);text-decoration-color:var(--txt3)}
+.hero2{min-height:auto;padding:96px 0 40px}
+.hero2 .kicker{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--txt3)}
+.hero2-nome{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--txt)}
+.hero2-cargo{font-size:14px;font-weight:500;color:var(--txt2)}
+.hero2-lead{font-size:14px;max-width:560px;color:var(--txt2)}
+.btn{border-radius:8px;font-size:13px;font-weight:500;padding:8px 14px;box-shadow:none}
+.btn.claro{background:transparent;border:1px solid var(--linha);color:var(--txt)}
+.btn.claro:hover{background:var(--bg2)}
+.btn.escuro{background:var(--txt);color:var(--bg);border:1px solid var(--txt)}
+.hero2-contatos a{font-size:13px;color:var(--txt2)}
+.hero2-contatos a:hover{color:var(--txt)}
+.projetos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project{background:transparent;border:1px solid var(--linha);border-radius:12px;transition:background .2s,border-color .2s}
+.project:hover{background:var(--card);border-color:color-mix(in srgb,var(--txt3) 40%,var(--linha))}
+.project img{border-bottom:1px solid var(--linha)}
+.project h3{font-size:15px;font-weight:600;color:var(--txt)}
+.project p{font-size:13.5px;color:var(--txt2)}
+.badge,.kicker,.case-kicker{color:var(--txt3);letter-spacing:.02em}
+.tags li,.chips li,.ferramentas li{background:var(--bg2);border-color:transparent;color:var(--txt2);font-size:12px;border-radius:6px}
+.project .button,#case-content .button{border-radius:8px;font-size:13px;font-weight:500;border:1px solid var(--linha);background:transparent;color:var(--txt)}
+.project .button:hover,#case-content .button:hover{background:var(--bg2)}
+.entry h3{font-size:14px;font-weight:600;color:var(--txt)}
+.when{color:var(--txt3);font-size:13px}
+.bullets li,.entry-body>p{font-size:13.5px;color:var(--txt2)}
+.abas button{font-size:13px;border-radius:8px}
+.abas button[aria-selected=true]{background:var(--bg2);color:var(--txt);border-color:var(--linha)}
+dialog{background:var(--bg);border:1px solid var(--linha);border-radius:14px}
+.case-title,#case-title{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--txt)}
+.case-section h3{font-size:14px}
+.case-section p{font-size:14px;color:var(--txt2)}
+.case-metrics div{background:var(--bg2);border-color:transparent}
+.rodape{color:var(--txt3);font-size:13px;border-top:0}
+@media (max-width:640px){.projetos{grid-template-columns:1fr}.hero2{padding-top:64px}}
+@media (prefers-reduced-motion:no-preference){
+ main>section,.hero2>*{animation:sk-in .6s cubic-bezier(.2,.7,.2,1) both}
+ .hero2>*:nth-child(2){animation-delay:.05s}.hero2>*:nth-child(3){animation-delay:.1s}.hero2>*:nth-child(4){animation-delay:.15s}.hero2>*:nth-child(5){animation-delay:.2s}.hero2>*:nth-child(6){animation-delay:.25s}
+ @keyframes sk-in{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+}
+.conteudo-col{max-width:800px}
+.nav-links{gap:2px}.nav-links a{padding:6px 9px}
