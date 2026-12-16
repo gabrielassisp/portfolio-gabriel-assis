@@ -237,29 +237,39 @@
                   src="assets/sql.svg"
                   loading="lazy"
                   decoding="async"
-                  alt="Ilustração de uma consulta SQL organizando registros de vendas"
+                  alt="Log de eventos em texto livre ao lado da linha classificada pela consulta SQL"
                   width="640"
-                  height="340"
+                  height="290"
                 />
                 <div class="project-copy">
                   <span class="badge">SQL E REGRAS DE NEGÓCIO</span>
-                  <h3>Classificação de vendas e reconexões</h3>
+                  <h3>Classificação de matrículas e recuperação de alunos</h3>
                   <p>
-                    Reescrita da classificação de eventos de uma consulta
-                    existente, usando o histórico do cliente e regras de tempo.
+                    Consulta que lê um log em texto livre e separa matrícula
+                    nova, retorno de aluno e recuperação pela retenção, com
+                    regex, janelas de tempo e prioridade entre regras.
                   </p>
                   <ul class="tags">
                     <li>SQL</li>
-                    <li>CTEs</li>
                     <li>Window functions</li>
+                    <li>DuckDB</li>
+                    <li>pytest</li>
                   </ul>
-                  <button
-                    class="button outline"
-                    data-case="sql"
-                    aria-label="Ver projeto Classificação de vendas e reconexões"
-                  >
-                    Explorar projeto
-                  </button>
+                  <div class="project-actions">
+                    <button
+                      class="button outline"
+                      data-case="sql"
+                      aria-label="Ver projeto Classificação de matrículas e recuperação de alunos"
+                    >
+                      Explorar projeto</button
+                    ><a
+                      class="button ghost"
+                      href="https://github.com/gabrielassisp/sql-academia-matriculas"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver código</a
+                    >
+                  </div>
                 </div>
               </article>
             </div>

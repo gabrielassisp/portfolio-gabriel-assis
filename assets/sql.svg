@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340"><rect width="640" height="340" fill="#18171b"/><rect x="65" y="51" width="335" height="238" rx="13" fill="#282331"/><path d="M65 92H400" stroke="#443b50" stroke-width="2"/><circle cx="88" cy="73" r="5" fill="#a58cbd"/><circle cx="107" cy="73" r="5" fill="#cbb8df"/><circle cx="126" cy="73" r="5" fill="#ded3eb"/><g font-family="monospace" font-size="22"><text x="92" y="134" fill="#c6a7ee">WITH vendas AS (</text><text x="112" y="172" fill="#ffffff">SELECT cliente,</text><text x="112" y="210" fill="#ffffff">LAG(evento)</text><text x="92" y="248" fill="#c6a7ee">)</text></g><rect x="355" y="145" width="220" height="142" rx="10" fill="#27232e" stroke="#70617f" stroke-width="3"/><path d="M355 184H575M355 219H575M355 252H575M430 145V287M505 145V287" stroke="#554863" stroke-width="2"/><rect x="368" y="159" width="49" height="10" rx="4" fill="#a58bc7"/><rect x="444" y="159" width="46" height="10" rx="4" fill="#a58bc7"/><rect x="520" y="159" width="39" height="10" rx="4" fill="#a58bc7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-family="Inter,system-ui,sans-serif">
+  <rect width="640" height="290" fill="#1b1b1a"/>
+  <text x="24" y="34" fill="#ededec" font-size="15" font-weight="600">Do log em texto livre à classificação</text>
+  <text x="24" y="52" fill="#a1a09a" font-size="11">regex + lag() + janelas de tempo + prioridade entre regras</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">
+    <rect x="24" y="74" width="300" height="150" rx="8" fill="#232322" stroke="#2f2f2d"/>
+    <text x="38" y="96" fill="#7c7b76">log de eventos · aluno 9</text>
+    <text x="38" y="124" fill="#7c7b76">09/06 16:00</text>
+    <text x="38" y="140" fill="#ededec">Cancelamento da matrícula</text>
+    <text x="38" y="155" fill="#ededec"><tspan fill="#b5a1ff">#111</tspan> revertido pela retenção</text>
+    <text x="38" y="182" fill="#7c7b76">10/06 11:00</text>
+    <text x="38" y="198" fill="#ededec">Matrícula <tspan fill="#b5a1ff">#111</tspan> trocada pela</text>
+    <text x="38" y="213" fill="#ededec">matrícula <tspan fill="#b5a1ff">#112</tspan></text>
+  </g>
+  <path d="M336 149h30m-7-6 7 6-7 6" stroke="#a1a09a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="11">
+    <rect x="378" y="74" width="238" height="150" rx="8" fill="#232322" stroke="#2f2f2d"/>
+    <text x="392" y="96" fill="#7c7b76" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">resultado · 1 linha</text>
+    <text x="392" y="124" fill="#a1a09a">matrícula</text><text x="602" y="124" fill="#ededec" text-anchor="end">112</text>
+    <text x="392" y="148" fill="#a1a09a">classe</text>
+    <rect x="474" y="136" width="128" height="18" rx="5" fill="#b5a1ff" fill-opacity=".16"/>
+    <text x="538" y="149" fill="#cfc3ff" text-anchor="middle" font-size="10.5">recuperação · plano</text>
+    <text x="392" y="172" fill="#a1a09a">data</text><text x="602" y="172" fill="#ededec" text-anchor="end">10/06/2025</text>
+    <text x="392" y="196" fill="#a1a09a">janela</text><text x="602" y="196" fill="#ededec" text-anchor="end">19 h ≤ 10 dias</text>
+  </g>
+  <text x="24" y="258" fill="#7c7b76" font-size="11">15 testes · um por regra e por exceção · DuckDB · CI no GitHub Actions</text>
+</svg>
