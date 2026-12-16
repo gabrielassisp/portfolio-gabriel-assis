@@ -1,9 +1,9 @@
 'use strict';
 const cases = {
   brazil: {
-    kicker: 'PROJETO PÚBLICO · BIGQUERY + DBT',
+    kicker: 'PROJETO PÚBLICO · OPERAÇÃO E CONFIABILIDADE',
     title: 'Pipeline de indicadores econômicos do Brasil',
-    intro: 'Pipeline batch com três fontes públicas (IBGE, Banco Central e World Bank), carga no BigQuery e transformações com dbt, executado de verdade e com as evidências versionadas no repositório.',
+    intro: 'Enquanto o pipeline da Transparência mostra a engenharia completa, este mostra a operação: um pipeline pequeno que roda todo dia sem ninguém olhar, recusa dados ruins antes de gravar e não deixa o custo escapar. Três fontes públicas (IBGE, Banco Central e World Bank), carga no BigQuery e dbt.',
     metrics: [['75', 'observações reais por execução'], ['16', 'testes dbt aprovados'], ['61', 'testes Python']],
     sections: [
       ['O problema', 'Indicadores econômicos vêm de APIs com formatos, frequências e regras de revisão diferentes. O objetivo era reuni-los numa base confiável, sem dados sintéticos escondidos e sem custo descontrolado.'],

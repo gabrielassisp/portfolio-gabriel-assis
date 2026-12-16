@@ -173,10 +173,10 @@
                   <span class="badge">PROJETO PÚBLICO · EXECUTADO NO GCP</span>
                   <h3>Pipeline de indicadores econômicos do Brasil</h3>
                   <p>
-                    IPCA, Selic e PIB coletados das APIs do IBGE, Banco Central
-                    e World Bank, carregados no BigQuery e modelados com dbt.
-                    Roda diariamente no GitHub Actions, com evidências de
-                    execução publicadas.
+                    Pipeline pensado para rodar sozinho: execução diária agendada,
+                    validação dos dados antes da carga, login no GCP sem chave
+                    fixa e limite de custo por consulta. IPCA, Selic e PIB de
+                    três APIs públicas, com o histórico de execuções guardado.
                   </p>
                   <ul class="tags">
                     <li>Python</li>
