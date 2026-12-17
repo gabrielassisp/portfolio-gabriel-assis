@@ -203,19 +203,21 @@
               </article>
               <article class="project">
                 <img
-                  src="assets/lakehouse.svg"
+                  class="print"
+                  src="assets/lakehouse-historico.webp"
                   loading="lazy"
                   decoding="async"
-                  alt="Ilustração de um lakehouse com camadas Bronze, Silver e Gold"
-                  width="640"
-                  height="340"
+                  alt="DESCRIBE HISTORY e time travel da tabela Silver no Databricks"
+                  width="1280"
+                  height="548"
                 />
                 <div class="project-copy">
                   <span class="badge">LABORATÓRIO CLOUD</span>
                   <h3>Lakehouse de vendas na nuvem</h3>
                   <p>
-                    Processamento de vendas com correções, exclusões e replay.
-                    Demonstração com dados fictícios em GCP e Databricks.
+                    Correções, exclusões e eventos atrasados sem duplicar a
+                    receita. O histórico Delta no Databricks mostra cada versão
+                    e o replay que não muda nada. Dados fictícios.
                   </p>
                   <ul class="tags">
                     <li>PySpark</li>
@@ -223,43 +225,62 @@
                     <li>BigQuery</li>
                     <li>GitHub Actions</li>
                   </ul>
+                  <div class="project-actions">
                   <button
                     class="button outline"
                     data-case="lakehouse"
                     aria-label="Ver projeto Lakehouse de vendas na nuvem"
                   >
                     Explorar projeto
-                  </button>
+                  </button><a
+                      class="button ghost"
+                      href="https://github.com/gabrielassisp/lakehouse-vendas"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver código</a
+                    >
+                  </div>
                 </div>
               </article>
               <article class="project">
                 <img
-                  src="assets/sql.svg"
+                  class="print"
+                  src="assets/sql-antes-depois.webp"
                   loading="lazy"
                   decoding="async"
-                  alt="Ilustração de uma consulta SQL organizando registros de vendas"
-                  width="640"
-                  height="340"
+                  alt="Antes e depois no DBeaver: eventos em texto livre e o resultado da classificação para as matrículas 112 e 114"
+                  width="1280"
+                  height="475"
                 />
                 <div class="project-copy">
                   <span class="badge">SQL E REGRAS DE NEGÓCIO</span>
-                  <h3>Classificação de vendas e reconexões</h3>
+                  <h3>Classificação de matrículas e recuperação de alunos</h3>
                   <p>
-                    Reescrita da classificação de eventos de uma consulta
-                    existente, usando o histórico do cliente e regras de tempo.
+                    Consulta que lê um log em texto livre e separa matrícula
+                    nova, retorno de aluno e recuperação pela retenção, com
+                    regex, janelas de tempo e prioridade entre regras.
                   </p>
                   <ul class="tags">
                     <li>SQL</li>
-                    <li>CTEs</li>
                     <li>Window functions</li>
+                    <li>DuckDB</li>
+                    <li>pytest</li>
                   </ul>
-                  <button
-                    class="button outline"
-                    data-case="sql"
-                    aria-label="Ver projeto Classificação de vendas e reconexões"
-                  >
-                    Explorar projeto
-                  </button>
+                  <div class="project-actions">
+                    <button
+                      class="button outline"
+                      data-case="sql"
+                      aria-label="Ver projeto Classificação de matrículas e recuperação de alunos"
+                    >
+                      Explorar projeto</button
+                    ><a
+                      class="button ghost"
+                      href="https://github.com/gabrielassisp/sql-academia-matriculas"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver código</a
+                    >
+                  </div>
                 </div>
               </article>
             </div>

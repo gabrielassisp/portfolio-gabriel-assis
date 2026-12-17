@@ -7,7 +7,7 @@ Portfólio profissional com estudos de caso de engenharia de dados, SQL e Power 
 - Pipeline de indicadores econômicos do Brasil ([repositório](https://github.com/gabrielassisp/Brazil-Pipeline-Project)): IBGE, Banco Central e World Bank no BigQuery com dbt e GitHub Actions.
 - Pipeline de dados do Portal da Transparência ([repositório](https://github.com/gabrielassisp/transparencia-data-pipeline)): Airflow, dbt, BigQuery e Terraform, com dashboard Power BI na ponta.
 - Lakehouse de vendas com GCP e Databricks ([repositório](https://github.com/gabrielassisp/lakehouse-vendas)): dados fictícios.
-- SQL aplicado a vendas e reconexões: contexto e regras de negócio.
+- Classificação de matrículas em SQL ([repositório](https://github.com/gabrielassisp/sql-academia-matriculas)): regex sobre log de eventos, window functions e testes, com dados fictícios.
 
 ## Executar localmente
 

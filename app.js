@@ -36,6 +36,7 @@ const cases = {
     title: 'Correções, exclusões e replay em um lakehouse',
     intro: 'Laboratório de processamento de vendas que mantém os indicadores corretos quando eventos são corrigidos ou chegam fora de ordem. Usa oito eventos fictícios.',
     metrics: [['38', 'testes automatizados'], ['8 eventos', 'dados fictícios'], ['R$ 250,00', 'receita final conferida']],
+    images: [['assets/lakehouse-historico.webp', 'DESCRIBE HISTORY e time travel da Silver no Databricks Free Edition: a versão 2 (OPTIMIZE) é a compactação automática do Databricks']],
     sections: [
       ['O problema', 'Uma venda pode ser corrigida ou excluída depois da primeira carga. Reinserir tudo duplica a receita, e aplicar um evento antigo desfaz a correção. A pipeline precisa saber qual estado vale.'],
       ['Arquitetura', 'Os eventos foram carregados no BigQuery Sandbox, exportados em JSON e copiados manualmente para um Volume no Databricks Free Edition. PySpark e Delta Lake processam as camadas bronze, silver e gold.'],
@@ -49,18 +50,18 @@ const cases = {
     links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/lakehouse-vendas' }]
   },
   sql: {
-    kicker: 'EXPERIÊNCIA PROFISSIONAL · SQL E REGRAS DE NEGÓCIO',
-    title: 'Classificação de vendas e reconexões',
-    intro: 'A consulta de vendas já existia. Eu reescrevi a parte que classifica os eventos para aplicar as regras de negócio com mais precisão.',
+    kicker: 'PROJETO PÚBLICO · SQL E REGRAS DE NEGÓCIO',
+    title: 'Classificação de matrículas e recuperação de alunos',
+    intro: 'Numa rede de academias fictícia, contar matrículas por consultor exige separar o que é venda nova, o que é aluno voltando e o que a retenção recuperou. O sistema registra isso em texto livre. A consulta lê esse log e devolve uma linha por matrícula, já classificada.',
     sections: [
-      ['O problema', 'Para saber se um cliente marcado como reconexão era mesmo uma reconexão, alguém precisava abrir o histórico e conferir à mão. A classificação tinha que considerar o tempo entre os eventos e os registros do serviço.'],
-      ['O que eu fiz', 'Passei a classificar cada evento a partir do histórico do cliente e do serviço, com regras temporais definidas pelo negócio.'],
-      ['Recursos usados', ['CTEs para separar as etapas da consulta.', 'Joins e subconsultas sobre os históricos.', 'LAG e ROW_NUMBER para comparar e selecionar eventos.', 'CASE, COALESCE e regras de tempo para a classificação.']],
-      ['Validação', 'Testei a consulta com os usuários do indicador e conferi os resultados contra o histórico dos clientes. Não medi ganho percentual de precisão.'],
-      ['O que aprendi', 'Granularidade, exceções e critérios de tempo precisam estar combinados com quem usa o indicador antes de escrever a consulta.']
+      ['O problema', 'Uma matrícula cancelada em poucos dias não deve contar como venda. Um aluno que volta aparece como matrícula nova. E a recuperação feita pela retenção só se vê juntando dois eventos do log, dentro de um prazo. Contar só matrículas novas erra a comissão e esconde o trabalho da retenção.'],
+      ['Como a consulta resolve', ['Regex classifica cada linha do log e extrai os números de matrícula citados.', 'LAG sobre os eventos de cada aluno para saber o que aconteceu imediatamente antes, e dois eventos antes para descartar transferência de unidade.', 'Uma CTE por regra, com janela de tempo própria (10 dias para troca de plano, 2 dias para renovação).', 'ROW_NUMBER por matrícula com prioridade explícita, no lugar de cadeias de NOT IN entre as regras.']],
+      ['Validação', 'Um cenário escrito à mão para cada regra e para cada exceção: cancelamento em 5 dias, erro de cadastro, matrícula pelo app, transferência de unidade, troca de plano fora da janela e matrícula que cai em duas regras. São 15 testes com pytest, e a CI roda tudo a cada push.']
     ],
-    path: 'Histórico de clientes / serviços → regras SQL → classificação para indicadores',
-    note: 'O código e os dados são da empresa e não estão publicados.'
+    path: 'Log em texto livre → regex + LAG → regras com janela de tempo → uma linha por matrícula',
+    images: [['assets/sql-antes-depois-completo.webp', 'Antes e depois no PostgreSQL (DBeaver)']],
+    metrics: [['15', 'testes passando'], ['4', 'classificações'], ['629', 'matrículas fictícias']],
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/sql-academia-matriculas' }]
   }
 };
 const dialog = document.querySelector('#case-dialog');
