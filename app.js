@@ -58,6 +58,7 @@ const cases = {
       ['Validação', 'Um cenário escrito à mão para cada regra e para cada exceção: cancelamento em 5 dias, erro de cadastro, matrícula pelo app, transferência de unidade, troca de plano fora da janela e matrícula que cai em duas regras. São 15 testes com pytest, e a CI roda tudo a cada push.']
     ],
     path: 'Log em texto livre → regex + LAG → regras com janela de tempo → uma linha por matrícula',
+    images: [['assets/sql-antes-depois-completo.webp', 'Antes e depois no PostgreSQL (DBeaver)']],
     metrics: [['15', 'testes passando'], ['4', 'classificações'], ['629', 'matrículas fictícias']],
     links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/sql-academia-matriculas' }]
   }
