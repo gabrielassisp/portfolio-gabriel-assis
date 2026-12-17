@@ -203,19 +203,21 @@
               </article>
               <article class="project">
                 <img
-                  src="assets/lakehouse.svg"
+                  class="print"
+                  src="assets/lakehouse-historico.webp"
                   loading="lazy"
                   decoding="async"
-                  alt="Ilustração de um lakehouse com camadas Bronze, Silver e Gold"
-                  width="640"
-                  height="340"
+                  alt="DESCRIBE HISTORY e time travel da tabela Silver no Databricks"
+                  width="1280"
+                  height="548"
                 />
                 <div class="project-copy">
                   <span class="badge">LABORATÓRIO CLOUD</span>
                   <h3>Lakehouse de vendas na nuvem</h3>
                   <p>
-                    Processamento de vendas com correções, exclusões e replay.
-                    Demonstração com dados fictícios em GCP e Databricks.
+                    Correções, exclusões e eventos atrasados sem duplicar a
+                    receita. O histórico Delta no Databricks mostra cada versão
+                    e o replay que não muda nada. Dados fictícios.
                   </p>
                   <ul class="tags">
                     <li>PySpark</li>
@@ -223,13 +225,21 @@
                     <li>BigQuery</li>
                     <li>GitHub Actions</li>
                   </ul>
+                  <div class="project-actions">
                   <button
                     class="button outline"
                     data-case="lakehouse"
                     aria-label="Ver projeto Lakehouse de vendas na nuvem"
                   >
                     Explorar projeto
-                  </button>
+                  </button><a
+                      class="button ghost"
+                      href="https://github.com/gabrielassisp/lakehouse-vendas"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver código</a
+                    >
+                  </div>
                 </div>
               </article>
               <article class="project">

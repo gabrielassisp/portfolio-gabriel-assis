@@ -36,6 +36,7 @@ const cases = {
     title: 'Correções, exclusões e replay em um lakehouse',
     intro: 'Laboratório de processamento de vendas que mantém os indicadores corretos quando eventos são corrigidos ou chegam fora de ordem. Usa oito eventos fictícios.',
     metrics: [['38', 'testes automatizados'], ['8 eventos', 'dados fictícios'], ['R$ 250,00', 'receita final conferida']],
+    images: [['assets/lakehouse-historico.webp', 'DESCRIBE HISTORY e time travel da Silver no Databricks Free Edition: a versão 2 (OPTIMIZE) é a compactação automática do Databricks']],
     sections: [
       ['O problema', 'Uma venda pode ser corrigida ou excluída depois da primeira carga. Reinserir tudo duplica a receita, e aplicar um evento antigo desfaz a correção. A pipeline precisa saber qual estado vale.'],
       ['Arquitetura', 'Os eventos foram carregados no BigQuery Sandbox, exportados em JSON e copiados manualmente para um Volume no Databricks Free Edition. PySpark e Delta Lake processam as camadas bronze, silver e gold.'],
