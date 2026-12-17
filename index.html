@@ -515,105 +515,74 @@
           </section>
           <section id="ferramentas">
             <h2>Ferramentas</h2>
-            <div class="abas" role="tablist" aria-label="Filtrar ferramentas">
-              <button role="tab" aria-selected="true" data-filtro="eng">
-                Engenharia</button
-              ><button role="tab" aria-selected="false" data-filtro="cloud">
-                Bancos e cloud</button
-              ><button role="tab" aria-selected="false" data-filtro="bi">
-                Modelagem e BI</button
-              ><button role="tab" aria-selected="false" data-filtro="ia">
-                IA</button
-              ><button role="tab" aria-selected="false" data-filtro="todas">
-                Todas
-              </button>
+            <div class="stack-grupos">
+              <div class="stack-grupo">
+                <h3>Engenharia</h3>
+                <ul>
+                  <li><span>Python</span><small>Pandas, execução assíncrona, APIs REST</small></li>
+                  <li><span>SQL</span><small>CTEs, window functions, modelagem</small></li>
+                  <li><span>ETL/ELT</span><small>ingestão incremental e paginação</small></li>
+                  <li><span>Apache Airflow</span><small>DAGs com backfill (projeto Transparência)</small></li>
+                  <li><span>dbt</span><small>modelos incrementais, testes e snapshot SCD</small></li>
+                  <li><span>n8n</span><small>orquestração em produção</small></li>
+                  <li><span>Docker</span><small>ambientes locais</small></li>
+                  <li><span>Git e GitHub</span><small>versionamento e CI</small></li>
+                </ul>
+              </div>
+              <div class="stack-grupo">
+                <h3>Bancos e cloud</h3>
+                <ul>
+                  <li><span>PostgreSQL</span><small>camada de dados em produção</small></li>
+                  <li><span>Supabase</span><small>camada de dados em produção</small></li>
+                  <li><span>BigQuery</span><small>data warehouse nos projetos</small></li>
+                  <li><span>Google Cloud</span><small>Cloud Storage, Dataplex/Knowledge Catalog</small></li>
+                  <li><span>Databricks</span><small>Delta Lake, notebooks e jobs</small></li>
+                </ul>
+              </div>
+              <div class="stack-grupo">
+                <h3>Modelagem e BI</h3>
+                <ul>
+                  <li><span>Modelagem dimensional</span><small>fatos e dimensões</small></li>
+                  <li><span>Power BI</span><small>DAX, Power Query</small></li>
+                  <li><span>Looker Studio</span><small>relatórios conectados ao BigQuery</small></li>
+                </ul>
+              </div>
+              <div class="stack-grupo">
+                <h3>IA aplicada</h3>
+                <ul>
+                  <li><span>LLMs</span><small>Gemini, OpenAI</small></li>
+                  <li><span>RAG</span><small>base vetorial com atualização automática</small></li>
+                  <li><span>Agentes de IA</span><small>automação de tarefas com ferramentas</small></li>
+                </ul>
+              </div>
             </div>
-            <ul class="ferramentas">
-              <li data-cat="eng">
-                <span>Python</span
-                ><small>Pandas, execução assíncrona, APIs REST</small>
-              </li>
-              <li data-cat="eng">
-                <span>SQL</span><small>CTEs, window functions, modelagem</small>
-              </li>
-              <li data-cat="eng">
-                <span>ETL/ELT</span
-                ><small>ingestão incremental e paginação</small>
-              </li>
-              <li data-cat="eng">
-                <span>n8n</span><small>orquestração em produção</small>
-              </li>
-              <li data-cat="eng">
-                <span>Apache Airflow</span><small>DAGs com backfill (projeto Transparência)</small>
-              </li>
-              <li data-cat="eng">
-                <span>dbt</span><small>modelos incrementais, testes e snapshot SCD</small>
-              </li>
-              <li data-cat="eng">
-                <span>Docker</span><small>ambientes locais</small>
-              </li>
-              <li data-cat="eng">
-                <span>Git e GitHub</span><small>versionamento e CI</small>
-              </li>
-              <li data-cat="cloud">
-                <span>PostgreSQL</span
-                ><small>camada de dados em produção</small>
-              </li>
-              <li data-cat="cloud">
-                <span>Supabase</span><small>camada de dados em produção</small>
-              </li>
-              <li data-cat="cloud">
-                <span>BigQuery</span><small>data warehouse nos projetos</small>
-              </li>
-              <li data-cat="cloud">
-                <span>Google Cloud</span
-                ><small>Cloud Storage, Dataplex/Knowledge Catalog</small>
-              </li>
-              <li data-cat="cloud">
-                <span>Databricks</span><small>Delta Lake, notebooks e jobs</small>
-              </li>
-              <li data-cat="bi">
-                <span>Modelagem dimensional</span
-                ><small>fatos e dimensões</small>
-              </li>
-              <li data-cat="bi">
-                <span>Power BI</span><small>DAX, Power Query</small>
-              </li>
-              <li data-cat="bi"><span>Looker Studio</span><small></small></li>
-              <li data-cat="ia">
-                <span>LLMs</span><small>Gemini, OpenAI</small>
-              </li>
-              <li data-cat="ia">
-                <span>RAG</span
-                ><small>base vetorial com atualização automática</small>
-              </li>
-              <li data-cat="ia"><span>Agentes de IA</span><small></small></li>
-            </ul>
           </section>
-          <section id="contato" class="contato">
-            <span class="selo"><i></i>Disponível para trabalho remoto</span>
-            <h2>Vamos conversar</h2>
-            <p>
-              Para oportunidades em dados ou uma conversa sobre os projetos,
-              escreva para mim.
-            </p>
-            <div class="email-linha">
-              <span class="email-caixa"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" /></svg
-                ><a href="mailto:gabriel.pereiramoc1@gmail.com"
-                  >gabriel.pereiramoc1@gmail.com</a
-                ><button id="copy-email" type="button">Copiar</button></span
-              ><a
-                class="btn escuro"
-                href="https://www.linkedin.com/in/gabriel-assispereira"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
+          <section id="contato" class="contato2">
+            <h2>Contato</h2>
+            <div class="contato2-grade">
+              <div class="contato2-texto">
+                <span class="selo"><i></i>Disponível para trabalho remoto</span>
+                <p class="contato2-titulo">Vamos conversar</p>
+                <p>
+                  Para oportunidades em dados ou uma conversa sobre os projetos,
+                  me mande uma mensagem pelo formulário ou por um dos canais abaixo.
+                </p>
+                <ul class="contato2-links">
+                  <li><a href="https://www.linkedin.com/in/gabriel-assispereira" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg><span>LinkedIn</span><small>gabriel-assispereira</small></a></li>
+                  <li><a href="https://github.com/gabrielassisp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span>GitHub</span><small>gabrielassisp</small></a></li>
+                  <li><a href="mailto:gabriel.pereiramoc1@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg><span>E-mail</span><small>gabriel.pereiramoc1@gmail.com</small></a><button id="copy-email" type="button">Copiar</button></li>
+                </ul>
+                <p id="copy-status" role="status"></p>
+              </div>
+              <form class="contato2-form" id="form-contato" novalidate>
+                <label>Nome<input name="nome" type="text" autocomplete="name" required /></label>
+                <label>Seu e-mail<input name="email" type="email" autocomplete="email" required /></label>
+                <label>Assunto<input name="assunto" type="text" placeholder="Ex.: vaga de engenheiro de dados" /></label>
+                <label>Mensagem<textarea name="mensagem" rows="5" required></textarea></label>
+                <button class="btn escuro" type="submit">Enviar mensagem</button>
+                <p class="contato2-nota" id="form-status" role="status">Abre o seu programa de e-mail com a mensagem pronta.</p>
+              </form>
             </div>
-            <p id="copy-status" role="status"></p>
           </section>
         </main>
         <footer class="rodape">

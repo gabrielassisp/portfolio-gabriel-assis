@@ -122,3 +122,22 @@ const sectionObserver = new IntersectionObserver(entries => {
  }
 }, {rootMargin:'-20% 0px -60% 0px',threshold:0});
 document.querySelectorAll('main > section[id]').forEach(section=>sectionObserver.observe(section));
+
+// Formulário de contato: monta o e-mail e abre o programa de e-mail do visitante.
+const formContato = document.getElementById('form-contato');
+if (formContato) {
+  formContato.addEventListener('submit', evento => {
+    evento.preventDefault();
+    const dados = new FormData(formContato);
+    const status = document.getElementById('form-status');
+    if (!formContato.checkValidity()) {
+      status.textContent = 'Preencha nome, e-mail e mensagem.';
+      formContato.reportValidity();
+      return;
+    }
+    const assunto = dados.get('assunto') || `Contato pelo portfólio: ${dados.get('nome')}`;
+    const corpo = `${dados.get('mensagem')}\n\n${dados.get('nome')}\n${dados.get('email')}`;
+    window.location.href = `mailto:gabriel.pereiramoc1@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    status.textContent = 'Abrindo o seu programa de e-mail…';
+  });
+}
