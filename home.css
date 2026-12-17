@@ -235,3 +235,31 @@ dialog{background:var(--bg);border:1px solid var(--linha);border-radius:14px}
 }
 .conteudo-col{max-width:800px}
 .nav-links{gap:2px}.nav-links a{padding:6px 9px}
+
+/* ferramentas em grupos */
+.stack-grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.stack-grupo h3{font-size:13px;font-weight:500;color:var(--txt3);margin:0 0 8px}
+.stack-grupo ul{list-style:none;margin:0;padding:0}
+.stack-grupo li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--linha);background:none}
+.stack-grupo li:last-child{border-bottom:0}
+.stack-grupo li span{font-size:14px;font-weight:500;color:var(--txt)}
+.stack-grupo li small{font-size:12.5px;color:var(--txt3);text-align:right}
+/* contato */
+.contato2-grade{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.contato2-titulo{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--txt);margin:14px 0 6px}
+.contato2-links{list-style:none;margin:18px 0 0;padding:0;border:1px solid var(--linha);border-radius:12px}
+.contato2-links li{display:flex;align-items:center;border-bottom:1px solid var(--linha)}
+.contato2-links li:last-child{border-bottom:0}
+.contato2-links a{flex:1;display:grid;grid-template-columns:20px auto 1fr;align-items:center;gap:10px;padding:12px 14px;color:var(--txt);text-decoration:none;font-size:14px}
+.contato2-links a:hover{background:var(--bg2)}
+.contato2-links a small{color:var(--txt3);font-size:12.5px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contato2-links svg{width:18px;height:18px;fill:none;stroke:var(--txt2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contato2-links button{margin-right:10px;font:inherit;font-size:12px;color:var(--txt2);background:var(--bg2);border:1px solid var(--linha);border-radius:6px;padding:4px 8px;cursor:pointer}
+.contato2-form{display:grid;gap:12px;border:1px solid var(--linha);border-radius:12px;padding:18px;background:var(--card)}
+.contato2-form label{display:grid;gap:6px;font-size:12.5px;color:var(--txt2)}
+.contato2-form input,.contato2-form textarea{font:inherit;font-size:14px;color:var(--txt);background:var(--bg);border:1px solid var(--linha);border-radius:8px;padding:9px 11px;resize:vertical}
+.contato2-form input:focus,.contato2-form textarea:focus{outline:none;border-color:var(--txt3)}
+.contato2-form .btn{justify-self:start;cursor:pointer}
+.contato2-nota{font-size:12px;color:var(--txt3);margin:0}
+@media (max-width:720px){.stack-grupos,.contato2-grade{grid-template-columns:1fr}}
+.stack-grupo li span{white-space:nowrap}
