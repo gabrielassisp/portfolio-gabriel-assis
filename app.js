@@ -33,7 +33,7 @@ const cases = {
   },
   lakehouse: {
     kicker: 'LABORATÓRIO CLOUD · VALIDADO EM NOVEMBRO DE 2026',
-    title: 'Correções, exclusões e replay em um lakehouse',
+    title: 'Lakehouse de vendas na nuvem',
     intro: 'Laboratório de processamento de vendas que mantém os indicadores corretos quando eventos são corrigidos ou chegam fora de ordem. Usa oito eventos fictícios.',
     metrics: [['38', 'testes automatizados'], ['8 eventos', 'dados fictícios'], ['R$ 250,00', 'receita final conferida']],
     images: [['assets/lakehouse-historico.webp', 'DESCRIBE HISTORY e time travel da Silver no Databricks Free Edition: a versão 2 (OPTIMIZE) é a compactação automática do Databricks']],
