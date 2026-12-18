@@ -263,3 +263,10 @@ dialog{background:var(--bg);border:1px solid var(--linha);border-radius:14px}
 .contato2-nota{font-size:12px;color:var(--txt3);margin:0}
 @media (max-width:720px){.stack-grupos,.contato2-grade{grid-template-columns:1fr}}
 .stack-grupo li span{white-space:nowrap}
+/* celular: só os itens principais no menu, Contato sempre visível */
+@media (max-width:640px){
+ .topo{gap:8px}
+ .nav-links{overflow:visible}
+ .nav-links a[href="#formacao"],.nav-links a[href="#ferramentas"],.nav-links a[href="#sobre"]{display:none}
+ .topo-acoes .btn.pequeno{display:inline-flex}
+}
