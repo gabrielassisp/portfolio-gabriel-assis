@@ -183,14 +183,14 @@ main h2{font-weight:600;letter-spacing:-.025em}
 /* ===== referência visual: samuelkraft.com ===== */
 :root{--bg:#161615;--bg2:#1f1f1e;--card:#1b1b1a;--txt:#ededec;--txt2:#a1a09a;--txt3:#7c7b76;--linha:#2a2a28;--acento:#ededec;--acento-txt:#161615;--escuro:#ededec}
 [data-tema=claro]{--bg:#fdfdfc;--bg2:#f1f0ef;--card:#ffffff;--txt:#21201c;--txt2:#63635e;--txt3:#8d8d86;--linha:#e9e8e6;--acento:#21201c;--acento-txt:#fdfdfc;--escuro:#21201c}
-body{font-size:14px;line-height:1.6;font-weight:500;color:var(--txt2)}
-.conteudo-col{max-width:720px;padding:0 24px}
+body{font-size:15px;line-height:1.6;font-weight:500;color:var(--txt2)}
+.conteudo-col{max-width:720px;padding:0 32px}
 .topo{border-bottom:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
 .nav-links a{font-size:13px;color:var(--txt2);font-weight:500}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--txt);background:none}
 .marca-topo{font-size:14px;font-weight:500}
 .marca-topo .monograma,.monograma{background:var(--bg2);border-color:var(--linha);color:var(--txt);font-weight:500}
-main>section{padding:56px 0;border-top:0}
+main>section{padding:72px 0;border-top:0}
 main h2{font-size:14px;font-weight:500;letter-spacing:0;color:var(--txt2);margin-bottom:20px}
 main p{color:var(--txt2)}
 a.link,.hero2-lead a,main p a{color:var(--txt2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linha)}
@@ -233,7 +233,7 @@ dialog{background:var(--bg);border:1px solid var(--linha);border-radius:14px}
  .hero2>*:nth-child(2){animation-delay:.05s}.hero2>*:nth-child(3){animation-delay:.1s}.hero2>*:nth-child(4){animation-delay:.15s}.hero2>*:nth-child(5){animation-delay:.2s}.hero2>*:nth-child(6){animation-delay:.25s}
  @keyframes sk-in{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 }
-.conteudo-col{max-width:800px}
+.conteudo-col{max-width:1000px}
 .nav-links{gap:2px}.nav-links a{padding:6px 9px}
 
 /* ferramentas em grupos */
