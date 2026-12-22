@@ -273,3 +273,7 @@ main{max-width:none}
  .nav-links a[href="#formacao"],.nav-links a[href="#ferramentas"],.nav-links a[href="#sobre"]{display:none}
  .topo-acoes .btn.pequeno{display:inline-flex}
 }
+
+/* seção Sobre centralizada */
+#sobre{text-align:center}
+#sobre p{max-width:720px;margin-left:auto;margin-right:auto;text-align:center}
