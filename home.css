@@ -277,3 +277,6 @@ main{max-width:none}
 /* seção Sobre centralizada */
 #sobre{text-align:center}
 #sobre p{max-width:720px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* seções de texto centralizadas na página (texto continua alinhado à esquerda) */
+#experiencia,#formacao{max-width:820px;margin-left:auto;margin-right:auto}
