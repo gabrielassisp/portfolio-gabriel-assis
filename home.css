@@ -206,7 +206,8 @@ a.link:hover,main p a:hover{color:var(--txt);text-decoration-color:var(--txt3)}
 .btn.escuro{background:var(--txt);color:var(--bg);border:1px solid var(--txt)}
 .hero2-contatos a{font-size:13px;color:var(--txt2)}
 .hero2-contatos a:hover{color:var(--txt)}
-.projetos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.projetos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.projetos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .project{background:transparent;border:1px solid var(--linha);border-radius:12px;transition:background .2s,border-color .2s}
 .project:hover{background:var(--card);border-color:color-mix(in srgb,var(--txt3) 40%,var(--linha))}
 .project img{border-bottom:1px solid var(--linha)}
