@@ -114,7 +114,7 @@ dialog.addEventListener('click', event => { if (event.target === dialog) { const
 dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus(); });
 document.querySelector('#copy-email').addEventListener('click', async () => {
   const status = document.querySelector('#copy-status');
-  try { await navigator.clipboard.writeText('gabriel.pereiramoc1@gmail.com'); status.textContent = T.copied; }
+  try { await navigator.clipboard.writeText('gabriel.assismoc1@gmail.com'); status.textContent = T.copied; }
   catch { status.textContent = T.copyFail; }
 });
 
@@ -160,7 +160,7 @@ if (formContato) {
     }
     const assunto = dados.get('assunto') || `${T.subject}: ${dados.get('nome')}`;
     const corpo = `${dados.get('mensagem')}\n\n${dados.get('nome')}\n${dados.get('email')}`;
-    window.location.href = `mailto:gabriel.pereiramoc1@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    window.location.href = `mailto:gabriel.assismoc1@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
     status.textContent = T.opening;
   });
 }
