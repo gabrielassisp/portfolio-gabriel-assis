@@ -81,23 +81,29 @@ const cases = {
     links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/sql-academia-matriculas' }]
   }
 };
+const EN = document.documentElement.lang.startsWith('en');
+const BASE = EN ? '../' : '';
+const T = EN
+  ? { evidence: 'See architecture and technical evidence', copied: 'Email copied.', copyFail: 'Use the email link above to open your mail app.', fill: 'Please fill in name, email and message.', opening: 'Opening your email app…', subject: 'Contact from portfolio' }
+  : { evidence: 'Consultar arquitetura e evidências técnicas', copied: 'E-mail copiado.', copyFail: 'Use o link de e-mail acima para abrir seu aplicativo de mensagens.', fill: 'Preencha nome, e-mail e mensagem.', opening: 'Abrindo o seu programa de e-mail…', subject: 'Contato pelo portfólio' };
+const CASES = EN && window.CASES_EN ? window.CASES_EN : cases;
 const dialog = document.querySelector('#case-dialog');
 const content = document.querySelector('#case-content');
 let previousFocus = null;
 function element(tag, text, className) { const item = document.createElement(tag); if (text) item.textContent = text; if (className) item.className = className; return item; }
 function openCase(key) {
-  const data = cases[key]; if (!data) return;
+  const data = CASES[key]; if (!data) return;
   previousFocus = document.activeElement;
   content.replaceChildren(element('p', data.kicker, 'case-kicker'));
   const title = element('h2', data.title, 'case-title'); title.id = 'case-title'; content.append(title, element('p', data.intro, 'case-intro'));
   if (data.metrics) { const metrics = element('div', '', 'case-metrics'); data.metrics.forEach(([value, label]) => { const metric = element('div'); metric.append(element('strong', value), element('span', label)); metrics.append(metric); }); content.append(metrics); }
   content.append(element('p', data.path, 'case-path'));
   if (key === 'lakehouse') {
-    const evidence = element('a', 'Consultar arquitetura e evidências técnicas', 'button outline');
-    evidence.href = 'evidencias/index.html#lakehouse'; content.append(evidence);
+    const evidence = element('a', T.evidence, 'button outline');
+    evidence.href = BASE + 'evidencias/index.html#lakehouse'; content.append(evidence);
   }
   data.sections.forEach(([heading, text]) => { const section = element('section', '', 'case-section'); section.append(element('h3', heading)); if (Array.isArray(text)) { const list = element('ul'); text.forEach(line => list.append(element('li', line))); section.append(list); } else section.append(element('p', text)); content.append(section); });
-  if (data.images) data.images.forEach(([src, caption]) => { const fig = element('figure', '', 'case-print'); const img = element('img'); img.src = src; img.alt = 'Dashboard Power BI: ' + caption; img.loading = 'lazy'; fig.append(img, element('figcaption', caption)); content.append(fig); });
+  if (data.images) data.images.forEach(([src, caption]) => { const fig = element('figure', '', 'case-print'); const img = element('img'); img.src = BASE + src; img.alt = caption; img.loading = 'lazy'; fig.append(img, element('figcaption', caption)); content.append(fig); });
   content.append(element('p', data.note, 'case-note'));
   if (data.links) { const links = element('div', '', 'case-links'); data.links.forEach(item => { const link = element('a', item.label, 'button outline'); link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; links.append(link); }); content.append(links); }
   dialog.showModal(); document.body.classList.add('modal-open'); dialog.scrollTop = 0;
@@ -108,8 +114,8 @@ dialog.addEventListener('click', event => { if (event.target === dialog) { const
 dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus(); });
 document.querySelector('#copy-email').addEventListener('click', async () => {
   const status = document.querySelector('#copy-status');
-  try { await navigator.clipboard.writeText('gabriel.pereiramoc1@gmail.com'); status.textContent = 'E-mail copiado.'; }
-  catch { status.textContent = 'Use o link de e-mail acima para abrir seu aplicativo de mensagens.'; }
+  try { await navigator.clipboard.writeText('gabriel.assismoc1@gmail.com'); status.textContent = T.copied; }
+  catch { status.textContent = T.copyFail; }
 });
 
 // Tema claro/escuro
@@ -148,13 +154,13 @@ if (formContato) {
     const dados = new FormData(formContato);
     const status = document.getElementById('form-status');
     if (!formContato.checkValidity()) {
-      status.textContent = 'Preencha nome, e-mail e mensagem.';
+      status.textContent = T.fill;
       formContato.reportValidity();
       return;
     }
-    const assunto = dados.get('assunto') || `Contato pelo portfólio: ${dados.get('nome')}`;
+    const assunto = dados.get('assunto') || `${T.subject}: ${dados.get('nome')}`;
     const corpo = `${dados.get('mensagem')}\n\n${dados.get('nome')}\n${dados.get('email')}`;
-    window.location.href = `mailto:gabriel.pereiramoc1@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
-    status.textContent = 'Abrindo o seu programa de e-mail…';
+    window.location.href = `mailto:gabriel.assismoc1@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    status.textContent = T.opening;
   });
 }
