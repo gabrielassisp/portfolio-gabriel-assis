@@ -1,5 +1,22 @@
 'use strict';
 const cases = {
+  clash: {
+    kicker: 'PROJETO PÚBLICO · STREAMING DE DADOS',
+    title: 'Clash Royale ao vivo: streaming com Kafka',
+    intro: 'Pipeline de streaming com a API oficial do Clash Royale. Acompanha os 200 melhores jogadores do Path of Legends, publica cada partida nova como evento no Kafka e mostra num dashboard quais cartas e decks estão sendo mais usados, quais vencem mais e quem sobe no ranking.',
+    metrics: [['1.449', 'partidas em 24 h'], ['304', 'decks diferentes no período'], ['9', 'testes no GitHub Actions']],
+    sections: [
+      ['O problema', 'A API não tem endpoint de partidas ao vivo: cada jogador tem só as últimas 25 partidas, e a mesma partida aparece no histórico dos dois jogadores. Para medir uso e vitória sem contar nada duas vezes, era preciso coletar em rodadas, identificar cada partida e garantir que a carga nunca duplique.'],
+      ['Como funciona', 'Um produtor em Python lê o ranking a cada 10 minutos e o histórico de cada jogador em rodadas contínuas, respeitando o limite de requisições da API. As partidas novas viram eventos JSON nos tópicos do Kafka. Um consumidor grava em lotes no PostgreSQL, onde funções SQL calculam as métricas por janela de tempo. O dashboard em Streamlit atualiza a cada 30 segundos. Tudo sobe com Docker Compose.'],
+      ['Decisões de engenharia', ['O id da partida é um hash do horário com as duas tags ordenadas, então os dois lados geram o mesmo id e a partida conta uma vez.', 'O id do deck é um hash das 8 cartas ordenadas, então o mesmo deck em outra ordem conta como um só.', 'O consumidor só confirma a leitura no Kafka depois de gravar no banco, e a carga com ON CONFLICT DO NOTHING pode ser repetida sem duplicar.', 'Taxa de vitória só para decks com um mínimo de partidas, para um deck com 2 jogos não aparecer com 100%.', 'Limpeza automática das partidas antigas, para caber no plano grátis do banco.']],
+      ['O que os dados mostraram', 'O deck mais usado no período, com 181 partidas, foi o que menos venceu: 44,8%. Decks bem menos populares passaram de 59% de vitória.'],
+      ['Limitações', 'A chave da API só funciona a partir de um IP cadastrado, então a coleta roda numa máquina local. Os próximos passos são um tópico para mensagens com erro e a execução numa VM com IP fixo.']
+    ],
+    path: 'API Clash Royale → produtor Python → Kafka → consumidor → PostgreSQL → Streamlit',
+    images: [['assets/clash/cartas.webp', 'Cartas mais usadas'], ['assets/clash/dispersao.webp', 'Uso × taxa de vitória por carta'], ['assets/clash/decks.webp', 'Decks mais usados'], ['assets/clash/ranking.webp', 'Ranking dos top players']],
+    note: 'Dados da API oficial do Clash Royale. Projeto pessoal, sem vínculo com a Supercell.',
+    links: [{ label: 'Ver código no GitHub', url: 'https://github.com/gabrielassisp/clash-royale-streaming' }]
+  },
   brazil: {
     kicker: 'PROJETO PÚBLICO · OPERAÇÃO E CONFIABILIDADE',
     title: 'Pipeline de indicadores econômicos do Brasil',
