@@ -287,3 +287,7 @@ main{max-width:none}
 .topo-acoes{flex-shrink:0}.nav-links{min-width:0}
 .lang-inline{display:none}.lang-inline a{color:var(--txt2);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.topo .lang{display:none}.lang-inline{display:inline}}
+
+/* link discreto para a versão Analista do currículo */
+.cv-alt{font-size:12.5px;color:var(--txt3);margin-top:10px}
+.cv-alt a{color:var(--txt2);text-decoration:underline;text-underline-offset:3px}
