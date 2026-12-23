@@ -74,7 +74,7 @@
               <p class="hero2-lead">
                 Mantenho 11 pipelines ETL/ELT em produção que integram CRM,
                 atendimento, jurídico, marketing e RH via APIs REST, com Python,
-                SQL, PostgreSQL e n8n, e entregam dados para dashboards usados
+                SQL, Airflow, dbt e n8n, e entregam dados para dashboards usados
                 da coordenação ao CEO.
               </p>
               <div class="hero2-acoes">
@@ -103,9 +103,9 @@
               inteiro: da extração nas APIs até o dashboard que a área usa.
             </p>
             <p>
-              Meu foco agora é engenharia de dados: orquestração com Airflow,
-              transformações com dbt e cloud (GCP e Databricks), que já uso nos
-              projetos abaixo. Também aplico IA a dados com LLMs, RAG e agentes.
+              Meu foco agora é engenharia de dados: orquestração com Airflow e
+              transformações com dbt, que uso em produção, e cloud (GCP e
+              Databricks), que uso nos projetos abaixo. Também aplico IA a dados com LLMs, RAG e agentes.
               Falo inglês em nível avançado (C1).
             </p>
           </section>
@@ -345,31 +345,35 @@
                   </div>
                   <ul class="bullets">
                     <li>
-                      Cuido do fluxo de dados de ponta a ponta: extraio de APIs
-                      (Meta Ads, Google Ads, Solides, Scopi e sistemas internos),
-                      modelo no PostgreSQL e no Supabase e entrego os dashboards
-                      em Power BI das áreas jurídica, de marketing e de RH. São
-                      11 pipelines ETL/ELT em produção, com cargas de várias
-                      vezes ao dia a semanais.
+                      Cuido do fluxo de dados de ponta a ponta: extraio de APIs (Meta Ads, Google Ads, Solides, Scopi e sistemas internos), modelo no PostgreSQL e no Supabase e entrego dashboards em Power BI. São 11 pipelines ETL/ELT em produção, com cargas de várias vezes ao dia a semanais.
                     </li>
                     <li>
-                      Orquestro os fluxos em n8n, com os dados de mídia paga
-                      atualizados de hora em hora.
+                      Orquestro os pipelines com Airflow e n8n e transformo os dados com dbt; os testes automáticos do dbt substituíram a conferência manual diária das cargas.
                     </li>
                     <li>
-                      Automatizei a consolidação de indicadores de retenção e
-                      rotatividade (Solides): de 30 minutos manuais para poucos
-                      segundos.
+                      Construí um pipeline de validação documental com IA (Gemini) que reduziu a análise de cada cliente de 30 minutos para cerca de 1min30, mais uma revisão humana rápida, em cerca de 300 clientes por mês: mais de 120 horas por mês liberadas.
                     </li>
                     <li>
-                      Construí um pipeline de validação documental com IA
-                      (Google Drive e Gemini) e uma base de conhecimento RAG com
-                      atualização automática.
+                      Substituí relatórios manuais por dashboards em Power BI nas áreas de marketing, jurídica e de RH, usados da coordenação à diretoria, eliminando cerca de 22 horas por mês de montagem manual.
+                    </li>
+                    <li>
+                      Os dados de mídia paga deixaram de chegar em relatório PDF sob pedido e passaram a ser atualizados de hora em hora, com os KPIs cruzados calculados automaticamente.
+                    </li>
+                    <li>
+                      Consolidei as DREs de 5 empresas do grupo num formato único, levando à CEO a visão do grupo inteiro.
+                    </li>
+                    <li>
+                      Automatizei os indicadores de retenção e rotatividade: de 30 minutos manuais, duas vezes por semana, para segundos.
+                    </li>
+                    <li>
+                      Construí uma base de conhecimento RAG com atualização automática.
                     </li>
                   </ul>
                   <ul class="chips">
                     <li>Python</li>
                     <li>SQL</li>
+                    <li>Airflow</li>
+                    <li>dbt</li>
                     <li>n8n</li>
                     <li>PostgreSQL</li>
                     <li>Supabase</li>
@@ -574,9 +578,9 @@
                   <li><span>Python</span><small>Pandas, execução assíncrona, APIs REST</small></li>
                   <li><span>SQL</span><small>CTEs, window functions, modelagem</small></li>
                   <li><span>ETL/ELT</span><small>ingestão incremental e paginação</small></li>
-                  <li><span>Apache Airflow</span><small>DAGs com backfill (projeto Transparência)</small></li>
+                  <li><span>Apache Airflow</span><small>em produção e com backfill no projeto Transparência</small></li>
                   <li><span>Apache Kafka</span><small>streaming de eventos (projeto Clash Royale)</small></li>
-                  <li><span>dbt</span><small>modelos incrementais, testes e snapshot SCD</small></li>
+                  <li><span>dbt</span><small>em produção: modelos incrementais, testes e snapshot SCD</small></li>
                   <li><span>n8n</span><small>orquestração em produção</small></li>
                   <li><span>Docker</span><small>ambientes locais</small></li>
                   <li><span>Git e GitHub</span><small>versionamento e CI</small></li>

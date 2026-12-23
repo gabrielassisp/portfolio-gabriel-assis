@@ -73,7 +73,7 @@
                 Data Engineering · Analytics · Applied AI
               </p>
               <p class="hero2-lead">
-                I maintain 11 production ETL/ELT pipelines that integrate CRM, customer service, legal, marketing and HR through REST APIs, using Python, SQL, PostgreSQL and n8n, and feed dashboards used from team leads up to the CEO.
+                I maintain 11 production ETL/ELT pipelines that integrate CRM, customer service, legal, marketing and HR through REST APIs, using Python, SQL, Airflow, dbt and n8n, and feed dashboards used from team leads up to the CEO.
               </p>
               <div class="hero2-acoes">
                 <a class="btn escuro" href="#projetos"
@@ -97,7 +97,7 @@
               I started in administrative work at Itaú, one of Brazil’s largest banks, moved on to building dashboards and automations at Alpargatas and have worked with data end to end ever since. At Dotcom Internet, I modeled the company-wide BI used from managers up to the CEO. At Grupo ASF, I own the whole flow: from API extraction to the dashboard each team uses.
             </p>
             <p>
-              My focus now is data engineering: orchestration with Airflow, transformations with dbt, streaming with Kafka and cloud (GCP and Databricks), all of which I use in the projects below. I also apply AI to data with LLMs, RAG and agents. I speak English at an advanced level (C1).
+              My focus now is data engineering: orchestration with Airflow and transformations with dbt, which I use in production, plus streaming with Kafka and cloud (GCP and Databricks), which I use in the projects below. I also apply AI to data with LLMs, RAG and agents. I speak English at an advanced level (C1).
             </p>
           </section>
           <section id="projetos">
@@ -323,21 +323,35 @@
                   </div>
                   <ul class="bullets">
                     <li>
-                      I own the data flow end to end: I extract from APIs (Meta Ads, Google Ads, Solides, Scopi and internal systems), model in PostgreSQL and Supabase and deliver Power BI dashboards for the legal, marketing and HR teams. That is 11 production ETL/ELT pipelines, with loads ranging from several times a day to weekly.
+                      I own the data flow end to end: I extract from APIs (Meta Ads, Google Ads, Solides, Scopi and internal systems), model in PostgreSQL and Supabase and deliver Power BI dashboards. That is 11 production ETL/ELT pipelines, with loads ranging from several times a day to weekly.
                     </li>
                     <li>
-                      I orchestrate the flows in n8n, with paid media data refreshed every hour.
+                      I orchestrate the pipelines with Airflow and n8n and transform the data with dbt; dbt's automated tests replaced the daily manual check of every load.
                     </li>
                     <li>
-                      I automated the consolidation of retention and turnover metrics (Solides): from 30 manual minutes to a few seconds.
+                      I built an AI document validation pipeline (Gemini) that cut each client's review from 30 minutes to about 1.5 minutes plus a quick human check, across about 300 clients a month: more than 120 hours freed every month.
                     </li>
                     <li>
-                      I built an AI document validation pipeline (Google Drive and Gemini) and a self-updating RAG knowledge base.
+                      I replaced manual reports with Power BI dashboards for the marketing, legal and HR teams, used from team leads up to the board, removing about 22 hours a month of manual report building.
+                    </li>
+                    <li>
+                      Paid media data stopped arriving as on-demand PDF reports and is now refreshed every hour, with cross-channel KPIs calculated automatically.
+                    </li>
+                    <li>
+                      I consolidated the income statements of 5 group companies into a single format, giving the CEO a view of the whole group.
+                    </li>
+                    <li>
+                      I automated retention and turnover metrics: from 30 manual minutes, twice a week, to seconds.
+                    </li>
+                    <li>
+                      I built a self-updating RAG knowledge base.
                     </li>
                   </ul>
                   <ul class="chips">
                     <li>Python</li>
                     <li>SQL</li>
+                    <li>Airflow</li>
+                    <li>dbt</li>
                     <li>n8n</li>
                     <li>PostgreSQL</li>
                     <li>Supabase</li>
@@ -534,9 +548,9 @@
                   <li><span>Python</span><small>Pandas, async execution, REST APIs</small></li>
                   <li><span>SQL</span><small>CTEs, window functions, modeling</small></li>
                   <li><span>ETL/ELT</span><small>incremental ingestion and pagination</small></li>
-                  <li><span>Apache Airflow</span><small>DAGs with backfill (Transparency project)</small></li>
+                  <li><span>Apache Airflow</span><small>in production, plus backfill in the Transparency project</small></li>
                   <li><span>Apache Kafka</span><small>event streaming (Clash Royale project)</small></li>
-                  <li><span>dbt</span><small>incremental models, tests and SCD snapshots</small></li>
+                  <li><span>dbt</span><small>in production: incremental models, tests and SCD snapshots</small></li>
                   <li><span>n8n</span><small>orchestration in production</small></li>
                   <li><span>Docker</span><small>local environments</small></li>
                   <li><span>Git and GitHub</span><small>version control and CI</small></li>
